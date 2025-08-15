@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Protech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f3f6;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #764ba2, #667eea);
+      color: white;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    .logout {
+      background-color: #ff4d4f;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .logout:hover {
+      background-color: #d9363e;
+    }
+
+    nav {
+      background: white;
+      padding: 1rem 2rem;
+      display: flex;
+      gap: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .menu-card {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      color: white;
+      width: 180px;
+      transition: transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .siswa {
+      background: linear-gradient(135deg, #42a5f5, #478ed1);
+    }
+
+    .instruktur {
+      background: linear-gradient(135deg, #66bb6a, #4caf50);
+    }
+
+    .pembayaran {
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .intro {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .menu-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+      header, nav, main {
+        padding: 1rem;
+      }
+
+      .menu-card {
+        width: 100%;
+      }
+
+      header h1 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Dashboard Protech</h1>
+    <button class="logout" onclick="logout()">Logout</button>
+  </header>
+
+  <nav>
+    <a class="menu-card siswa" href="data_siswa.html">👨‍🎓 Data Siswa</a>
+    <a class="menu-card instruktur" href="data_instruktur.html">👨‍🏫 Data Instruktur</a>
+    <a class="menu-card pembayaran" href="data_pembayaran.html">💳 Data Pembayaran</a>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <p>Selamat datang di <strong>Dashboard Protech</strong>. Silakan pilih menu <em>Data Siswa</em>, <em>Data Instruktur</em>, atau <em>Data Pembayaran</em> untuk mengelola data yang tersedia.</p>
+      <p>Klik tombol di atas untuk langsung menuju halaman yang diinginkan.</p>
+    </div>
+  </main>
+
+  <script>
+    if (sessionStorage.getItem('loggedIn') !== 'true') {
+      alert('Anda harus login dulu!');
+      window.location.href = 'index.html';
+    }
+
+    function logout() {
+      sessionStorage.removeItem('loggedIn');
+      window.location.href = 'index.html';
+    }
+  </script>
+
+</body>
+</html>
+
+
+

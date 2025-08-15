@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Siswa - Protech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: #f3f4f6;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #764ba2, #667eea);
+      color: white;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+
+    .logout {
+      background-color: #ff4d4f;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .logout:hover {
+      background-color: #d9363e;
+    }
+
+    nav {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      padding: 1rem 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #764ba2;
+      background: #ede7f6;
+      transition: all 0.3s;
+    }
+
+    nav a:hover {
+      background: #5b36a6;
+      color: white;
+    }
+
+    nav a.active {
+      background: #764ba2;
+      color: white;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    form {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 0.8rem 0;
+      border-radius: 8px;
+      border: 1.5px solid #ddd;
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+      outline: none;
+    }
+
+    form button {
+      background: linear-gradient(135deg, #764ba2, #667eea);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    form button:hover {
+      background: linear-gradient(135deg, #5b36a6, #556cd6);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+    }
+
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background: #764ba2;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f9f9f9;
+    }
+
+    td button {
+      margin-right: 0.5rem;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .btn-edit {
+      background: #f0ad4e;
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background: #d48806;
+    }
+
+    .btn-delete {
+      background: #d9534f;
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: #b7372b;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 1rem;
+      }
+
+      form {
+        padding: 1.5rem;
+      }
+
+      header h1 {
+        font-size: 1.2rem;
+      }
+
+      nav {
+        flex-direction: column;
+      }
+
+      td button {
+        margin-top: 0.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Data Siswa</h1>
+  <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<nav>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="data_siswa.html" class="active">Data Siswa</a>
+  <a href="data_instruktur.html">Data Instruktur</a>
+  <a href="data_pembayaran.html">Data Pembayaran</a> <!-- Baru Ditambahkan -->
+</nav>
+
+<main>
+  <form id="formSiswa">
+    <input type="hidden" id="index" />
+    <input type="text" id="nama" placeholder="Nama Lengkap" required />
+    <input type="text" id="nis" placeholder="NIS" required />
+    <input type="text" id="kelas" placeholder="Kelas" required />
+    <textarea id="alamat" rows="3" placeholder="Alamat Rumah" required></textarea>
+    <button type="submit">Simpan</button>
+  </form>
+
+  <table id="tabelSiswa">
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>NIS</th>
+        <th>Kelas</th>
+        <th>Alamat</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</main>
+
+<script>
+  if (sessionStorage.getItem('loggedIn') !== 'true') {
+    alert('Anda harus login dulu!');
+    window.location.href = 'index.html';
+  }
+
+  const form = document.getElementById('formSiswa');
+  const tbody = document.querySelector('#tabelSiswa tbody');
+
+  function getSiswa() {
+    return JSON.parse(localStorage.getItem('dataSiswa') || '[]');
+  }
+
+  function saveSiswa(data) {
+    localStorage.setItem('dataSiswa', JSON.stringify(data));
+  }
+
+  function renderTable() {
+    const data = getSiswa();
+    tbody.innerHTML = '';
+    data.forEach((item, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.nama}</td>
+        <td>${item.nis}</td>
+        <td>${item.kelas}</td>
+        <td>${item.alamat}</td>
+        <td>
+          <button class="btn-edit" onclick="editData(${idx})">Edit</button>
+          <button class="btn-delete" onclick="deleteData(${idx})">Hapus</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const nama = document.getElementById('nama').value.trim();
+    const nis = document.getElementById('nis').value.trim();
+    const kelas = document.getElementById('kelas').value.trim();
+    const alamat = document.getElementById('alamat').value.trim();
+    const index = document.getElementById('index').value;
+
+    if (nama.length < 3) {
+      alert('Nama minimal 3 huruf.');
+      return;
+    }
+    if (!/^\d+$/.test(nis)) {
+      alert('NIS harus berupa angka.');
+      return;
+    }
+    if (!kelas) {
+      alert('Kelas tidak boleh kosong.');
+      return;
+    }
+    if (!alamat) {
+      alert('Alamat tidak boleh kosong.');
+      return;
+    }
+
+    let data = getSiswa();
+
+    const duplicate = data.some((item, i) =>
+      item.nis.toLowerCase() === nis.toLowerCase() && i != index
+    );
+    if (duplicate) {
+      alert('Data dengan NIS yang sama sudah ada. Gunakan NIS yang berbeda.');
+      return;
+    }
+
+    if (index === '') {
+      data.push({ nama, nis, kelas, alamat });
+    } else {
+      data[index] = { nama, nis, kelas, alamat };
+    }
+
+    saveSiswa(data);
+    renderTable();
+    form.reset();
+    document.getElementById('index').value = '';
+  });
+
+  function editData(i) {
+    const data = getSiswa();
+    const siswa = data[i];
+    document.getElementById('nama').value = siswa.nama;
+    document.getElementById('nis').value = siswa.nis;
+    document.getElementById('kelas').value = siswa.kelas;
+    document.getElementById('alamat').value = siswa.alamat;
+    document.getElementById('index').value = i;
+  }
+
+  function deleteData(i) {
+    if (confirm('Yakin ingin menghapus data ini?')) {
+      let data = getSiswa();
+      data.splice(i, 1);
+      saveSiswa(data);
+      renderTable();
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem('loggedIn');
+    window.location.href = 'index.html';
+  }
+
+  renderTable();
+</script>
+</body>
+</html>
+
+
